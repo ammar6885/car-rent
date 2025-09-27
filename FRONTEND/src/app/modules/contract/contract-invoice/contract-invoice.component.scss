@@ -1,0 +1,139 @@
+#contentToConvert {
+  font-family: Arial, sans-serif;
+  width: 100%;
+  background-color: #FFF;
+  padding: 20px;
+}
+
+.invoice-header, .invoice-footer {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.invoice-body {
+  padding: 10px 0;
+}
+
+.section-header {
+  background-color: #FFD700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.customer-info, .contract-info {
+  border: 1px solid #000;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.customer-silhouette, .car-image {
+  display: block;
+  margin-top: 10px;
+  width: 50px;
+  height: 50px;
+}
+
+.payment-section {
+  margin-top: 20px;
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payment-table th, .payment-table td {
+  border: 1px solid #000;
+  padding: 8px;
+  text-align: center;
+}
+
+.payment-table th {
+  background-color: #FFD700;
+}
+
+.highlight {
+  background-color: #FFFF00;
+}
+
+.totals {
+  font-weight: bold;
+}
+.customer-info {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 15px;
+  background-color: #f9f9f9;
+}
+
+.info-row {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.info-label {
+  width: 120px; /* Adjust width as needed */
+  font-weight: bold;
+  color: #555;
+}
+
+.info-value {
+  flex: 1;
+  color: #333;
+}
+
+.car-image {
+  margin-top: 10px;
+  max-width: 100%;
+  border-radius: 5px;
+}
+.contract-info {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 15px;
+  background-color: #f9f9f9;
+}
+
+.info-row {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.info-label {
+  width: 120px; /* Adjust width as needed */
+  font-weight: bold;
+  color: #555;
+}
+
+.info-value {
+  flex: 1;
+  color: #333;
+}
+
+.customer-silhouette {
+  margin-top: 10px;
+  max-width: 100px; /* Adjust as needed */
+  border-radius: 5px;
+}
+.item-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.item span {
+  margin-right: 5px;
+}

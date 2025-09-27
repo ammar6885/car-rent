@@ -1,0 +1,148 @@
+<app-breadcrumb
+  [title]="'Reports Page'"
+  [items]="['Forms', 'Form Layout']"
+  [active_item]="'Contracts Page'"
+></app-breadcrumb>
+
+<div class="container">
+  <div class="row">
+    
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card shadow-sm"> 
+        <div class="card-header">
+          <button class="btn btn-outline-dark me-2" (click)="fetchWeeklyReport()">Income Weekly Report</button>
+          <button class="btn btn-outline-dark me-2" (click)="fetchMonthlyReport()">Income Monthly Report</button>
+          <button class="btn btn-outline-dark me-2" (click)="fetchAnnualReport()">Income Annual Report</button>
+          <button class="btn btn-outline-dark me-2" (click)="fetchtStatusContract()">Contracts Status</button>
+          <button class="btn btn-outline-dark me-2" (click)="fetchRentedCar()">Rented Cars</button>
+
+
+        </div>
+        <div class="card-body">
+          <div id="myChart" style="height: 400px;" ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- 
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="text-primary">Rented Cars</h5>
+          <div class="text-end">
+            <button
+              appGeneratePdf
+              printRented="printRented"
+              [dataR]="carsRented"
+              class="btn btn-info"
+            >
+              <i class="icon-printer mb-3"></i>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="product-list-custom custom-datatable">
+              <div *ngIf="carsRented.length > 0; else noData">
+                <div id="printRented">
+                  <div class="table-responsive">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Contrac</th>
+                          <th scope="col">Car</th>
+                          <th scope="col">Year</th>
+                          <th scope="col">Plate</th>
+                          <th scope="col">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody *ngFor="let item of carsRented">
+                        <tr>
+                          <td>{{ item.code }}</td>
+                          <td>{{ item.car }}</td>
+                          <td>{{ item.year }}</td>
+                          <td>{{ item.plate }}</td>
+                          <td>
+                            <a (click)="goToDetails()">Details</a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <ng-template #noData>
+                <div class="alert alert-light">
+                  <p>Cars rented not found.</p>
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="text-success">Available Cars</h5>
+          <div class="text-end">
+            <button
+              appGeneratePdf
+              printA="printA"
+              [dataA]="carsA"
+              class="btn btn-info"
+            >
+              <i class="icon-printer mb-3"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="product-list-custom custom-datatable">
+            <div *ngIf="carsA.length > 0; else noData">
+              <div id="printA">
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Serial</th>
+                        <th scope="col">Version</th>
+                        <th scope="col">Days</th>
+                        <th scope="col">Car</th>
+                        <th scope="col">Daily</th>
+                      </tr>
+                    </thead>
+                    <tbody *ngFor="let item of carsA">
+                      <tr>
+                        <td>{{ item.code }}</td>
+                        <td>{{ item.car }}</td>
+                        <td>{{ item.year }}</td>
+                        <td>{{ item.plate }}</td>
+                        <td>{{ item.daily }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <ng-template #noData>
+              <div class="alert alert-light">
+                <p>Cars rented not found.</p>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</div> -->
+

@@ -1,0 +1,137 @@
+<app-breadcrumb
+  [title]="'Rented Cars'"
+  [items]="['Forms', 'Form Layout']"
+  [active_item]="'Rented cars Page'"
+></app-breadcrumb>
+
+<div class="container">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-12 col-xl-12">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card">
+              
+              <div class="card-header ">
+                <div class="row">
+                  <div class="text-start col-md-6">
+                    <h5 class="mb-0">Rented cars</h5>
+                   
+                  </div>
+  
+                  <div class="text-end  col-md-6">
+                    <app-search></app-search>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div *ngIf="rentedCars.length > 0; else noData">
+                  <div class="table-responsive">
+                    <table class="table table-bordered">
+                      <thead>
+                        <tr>
+                          <th scope="col">Car</th>
+                          <th scope="col">Plate</th>
+                          <th scope="col">Year</th>
+                          <th scope="col">Insurance</th>
+                          <th scope="col">Car_out</th>
+                          <th scope="col">Car_back</th>
+                          <th scope="col">Days</th>
+                          <th scope="col">Price</th>
+                          <th scope="col">Sum</th>
+                          <th scope="col">payable</th>
+                          <th scope="col">Status</th>
+                          <!-- <th scope="col">Contracy_type</th> -->
+                          <th scope="col">Rent Count</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr
+                          *ngFor="
+                            let customer of rentedCars
+                              | filter
+                                : searchQuery
+                                : ['car', 'code', 'plate']
+                          "
+                        >
+                          <th scope="row">{{ customer.car.model }}</th>
+                          <td>{{ customer.car.plate }}</td>
+                          <td>{{ customer.car.year }}</td>
+                          <td>{{ customer.car.insurance | date }}</td>
+                          <td>{{ customer.car_out | date }}</td>
+                          <td>{{ customer.car_back | date }}</td>
+                          <td>{{ customer.daily_val1 }}</td>
+                          <td>{{ customer.daily_val2 }}</td>
+                          <td>{{ customer.daily_result }}</td>
+                          <td>{{ customer.payable }}</td>
+                        
+                          <td>{{ customer.status_contract }}</td>
+                          <td>{{ customer.count }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <ng-template #noData>
+                  <div class="alert alert-light">
+                    <p>Rented cars not found.</p>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-4" *ngIf="rentedCars.length > 0">
+        <div class="col-12">
+          <div class="card shadow-sm">
+            <div class="card-header bg-white text-black d-flex align-items-center justify-content-between">
+              <h5 class="mb-0">Incomplete Payments</h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4" *ngFor="let customer of rentedCars">
+                  <div class="card border border-warning shadow-sm h-100">
+                    <div class="card-header bg-light">
+                      <h5 class="card-title text-black mb-0">Car: {{ customer.car.model }}</h5>
+                    </div>
+                    <div class="card-body">
+                      <p class="card-text">
+                        <strong>Customer Name:</strong> {{ customer.customer.fullName }}<br>
+                        <strong>ID:</strong> {{ customer.customer.id_number }}<br>
+                        <strong>Phone:</strong> {{ customer.customer.telephone }}<br>
+                        <strong>Address:</strong> {{ customer.customer.QAR_address }}<br>
+                      </p>
+                      <hr>
+                      <p class="card-text">
+                        <strong>Amount Paid:</strong> {{ customer.payable }}<br>
+                        <strong>Total Due:</strong> {{ customer.sum }}<br>
+                        <strong>Remaining:</strong> {{ customer.sum - customer.payable }}
+                      </p>
+                    </div>
+                    <div class="card-footer bg-light d-flex justify-content-between align-items-center">
+                      <!-- <small class="text-muted">
+                        Last updated: {{ customer.updatedAt | date }}
+                      </small> -->
+                      <span class="badge rounded-pill d-inline"
+                                  [class.badge-warning]="customer.payable !== customer.sum"
+                                  [class.badge-success]="customer.sum - customer.payable  === 0">
+                              <span *ngIf="customer.payable === customer.sum" style="color: white;">{{ 'Paid Contract' }}</span>
+                              <span *ngIf="customer.payable !== customer.sum" style="color:white">{{ 'Not completed' }}</span>
+                            </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer bg-light text-muted text-center" *ngIf="rentedCars.length === 0">
+              No incomplete payments found.
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
